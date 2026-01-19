@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Doctor | ياسر ضياء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --gold-light: #f9e5af; --black-bg: #050505; }
+        body { background-color: var(--black-bg); background-image: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); color: #fff; font-family: 'Cairo', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        #app-container { width: 95%; max-width: 800px; height: 90vh; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 25px; display: flex; flex-direction: column; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+        header { padding: 25px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        h1 { font-family: 'Amiri', serif; color: var(--gold); font-size: 2.2rem; margin: 0; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+        .ceo-title { color: #aaa; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
+        #chat-window { flex: 1; padding: 20px; overflow-y: auto; scroll-behavior: smooth; display: flex; flex-direction: column; }
+        .message { margin-bottom: 20px; max-width: 85%; padding: 15px 20px; border-radius: 20px; font-size: 1.05rem; line-height: 1.7; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .user-msg { background: linear-gradient(135deg, var(--gold), #b8860b); color: #000; align-self: flex-start; border-bottom-right-radius: 5px; }
+        .bot-msg { background: rgba(255, 255, 255, 0.07); color: #e0e0e0; align-self: flex-end; border: 1px solid rgba(255,255,255,0.1); border-bottom-left-radius: 5px; }
+        .input-area { padding: 25px; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(212, 175, 55, 0.2); border-bottom-left-radius: 25px; border-bottom-right-radius: 25px; }
+        .quran-verse { font-family: 'Amiri', serif; color: var(--gold); text-align: center; margin-bottom: 15px; font-size: 1.1rem; }
+        .input-wrapper { display: flex; gap: 10px; }
+        textarea { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 15px; padding: 15px; color: #fff; font-family: 'Cairo', sans-serif; resize: none; outline: none; }
+        .send-btn { background: linear-gradient(45deg, var(--gold), var(--gold-light), var(--gold)); background-size: 200% auto; border: none; border-radius: 15px; width: 60px; cursor: pointer; animation: shine 3s infinite; display: flex; justify-content: center; align-items: center; }
+        @keyframes shine { to { background-position: 200% center; } }
+        .send-btn svg { width: 25px; fill: #000; }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <header>
+        <h1>General Doctor</h1>
+        <div class="ceo-title">المدير التنفيذي: الطالب ياسر ضياء</div>
+    </header>
+
+    <div id="chat-window">
+        <div class="message bot-msg">مرحباً بك.. كيف يمكنني مساعدتك طبياً اليوم؟</div>
+    </div>
+
+    <div class="input-area">
+        <div class="quran-verse">"وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ"</div>
+        <div class="input-wrapper">
+            <textarea id="userInput" rows="2" placeholder="بماذا تشعر اليوم؟..."></textarea>
+            <button class="send-btn" onclick="askDoctor()">
+                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_KEY = "AIzaSyAYQeOd-6H1xHxOhFxM2J4r7p4WHsBPPUg";
+    
+    /* تغيير الرابط إلى الإصدار المستقر v1 بدلاً من v1beta 
+       وتغيير اسم الموديل إلى gemini-1.5-flash
+    */
+    const API_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+
+    async function askDoctor() {
+        const input = document.getElementById("userInput");
+        const window = document.getElementById("chat-window");
+        const text = input.value.trim();
+        if (!text) return;
+
+        window.innerHTML += `<div class="message user-msg">${text}</div>`;
+        input.value = "";
+        window.scrollTop = window.scrollHeight;
+
+        const botMsgDiv = document.createElement("div");
+        botMsgDiv.className = "message bot-msg";
+        botMsgDiv.innerHTML = "جاري التحليل...";
+        window.appendChild(botMsgDiv);
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: "أنت طبيب خبير ومحترف. حلل هذه الحالة وقدم نصائح: " + text }] }]
+                })
+            });
+
+            const data = await response.json();
+            if (data.error) throw new Error(data.error.message);
+
+            const aiText = data.candidates[0].content.parts[0].text;
+            typeWriter(botMsgDiv, aiText);
+
+        } catch (err) {
+            botMsgDiv.innerHTML = `<span style="color:#ff6b6b">خطأ في الاتصال: ${err.message}</span>`;
+        }
+    }
+
+    function typeWriter(element, text) {
+        element.innerHTML = "";
+        let i = 0;
+        // استبدال النجوم التي يستخدمها الـ AI للعناوين بأكواد HTML
+        let cleanText = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+        
+        // لمحاكاة الكتابة حرف بحرف في HTML المعقد قليلاً:
+        element.innerHTML = cleanText; // للسرعة وضمان ظهور الـ HTML بشكل صحيح
+        document.getElementById("chat-window").scrollTop = document.getElementById("chat-window").scrollHeight;
+    }
+</script>
+
+</body>
+</html>
