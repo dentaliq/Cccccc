@@ -3,106 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>General Doctor | ياسر ضياء</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+    <title>General Doctor | Yasser Dhia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        :root { --gold: #d4af37; --gold-light: #f9e5af; --black-bg: #050505; }
-        body { background-color: var(--black-bg); background-image: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); color: #fff; font-family: 'Cairo', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
-        #app-container { width: 95%; max-width: 800px; height: 90vh; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 25px; display: flex; flex-direction: column; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
-        header { padding: 25px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
-        h1 { font-family: 'Amiri', serif; color: var(--gold); font-size: 2.2rem; margin: 0; text-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
-        .ceo-title { color: #aaa; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-top: 5px; }
-        #chat-window { flex: 1; padding: 20px; overflow-y: auto; scroll-behavior: smooth; display: flex; flex-direction: column; }
-        .message { margin-bottom: 20px; max-width: 85%; padding: 15px 20px; border-radius: 20px; font-size: 1.05rem; line-height: 1.7; animation: fadeIn 0.5s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .user-msg { background: linear-gradient(135deg, var(--gold), #b8860b); color: #000; align-self: flex-start; border-bottom-right-radius: 5px; }
-        .bot-msg { background: rgba(255, 255, 255, 0.07); color: #e0e0e0; align-self: flex-end; border: 1px solid rgba(255,255,255,0.1); border-bottom-left-radius: 5px; }
-        .input-area { padding: 25px; background: rgba(0,0,0,0.3); border-top: 1px solid rgba(212, 175, 55, 0.2); border-bottom-left-radius: 25px; border-bottom-right-radius: 25px; }
-        .quran-verse { font-family: 'Amiri', serif; color: var(--gold); text-align: center; margin-bottom: 15px; font-size: 1.1rem; }
-        .input-wrapper { display: flex; gap: 10px; }
-        textarea { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 15px; padding: 15px; color: #fff; font-family: 'Cairo', sans-serif; resize: none; outline: none; }
-        .send-btn { background: linear-gradient(45deg, var(--gold), var(--gold-light), var(--gold)); background-size: 200% auto; border: none; border-radius: 15px; width: 60px; cursor: pointer; animation: shine 3s infinite; display: flex; justify-content: center; align-items: center; }
-        @keyframes shine { to { background-position: 200% center; } }
-        .send-btn svg { width: 25px; fill: #000; }
+        :root {
+            --gold: #d4af37;
+            --black: #050505;
+            --royal-grad: linear-gradient(135deg, #bf953f 0%, #fcf6ba 45%, #b38728 100%);
+        }
+
+        body {
+            background: var(--black);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move 100s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes move { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+        #app-shell {
+            width: 95%;
+            max-width: 800px;
+            height: 85vh;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        header {
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            background: var(--royal-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            margin: 0;
+            filter: drop-shadow(0 0 10px rgba(212,175,55,0.2));
+        }
+
+        .ceo {
+            color: #888;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            margin-top: 5px;
+        }
+
+        #chat-window {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 15px 22px;
+            border-radius: 20px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .user { align-self: flex-start; background: var(--royal-grad); color: #000; font-weight: bold; border-bottom-right-radius: 4px; }
+        .bot { align-self: flex-end; background: rgba(255,255,255,0.05); border: 1px solid var(--gold); border-bottom-left-radius: 4px; }
+
+        .input-area {
+            padding: 25px;
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid rgba(212,175,55,0.2);
+            border-radius: 0 0 30px 30px;
+        }
+
+        .verse { color: var(--gold); text-align: center; font-family: 'Amiri', serif; font-size: 1.3rem; margin-bottom: 15px; }
+
+        .input-group { display: flex; gap: 12px; }
+
+        textarea {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 15px;
+            padding: 15px;
+            color: #fff;
+            outline: none;
+            resize: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-gold {
+            background: var(--royal-grad);
+            border: none;
+            width: 60px;
+            border-radius: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--gold); }
     </style>
 </head>
 <body>
 
-<div id="app-container">
+<div id="app-shell">
     <header>
         <h1>General Doctor</h1>
-        <div class="ceo-title">المدير التنفيذي: الطالب ياسر ضياء</div>
+        <div class="ceo">المدير التنفيذي: ياسر ضياء</div>
     </header>
 
     <div id="chat-window">
-        <div class="message bot-msg">مرحباً بك.. كيف يمكنني مساعدتك طبياً اليوم؟</div>
+        <div class="msg bot">مرحباً بك. يرجى وصف الحالة الصحية بدقة لتحليلها طبياً.</div>
     </div>
 
     <div class="input-area">
-        <div class="quran-verse">"وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ"</div>
-        <div class="input-wrapper">
-            <textarea id="userInput" rows="2" placeholder="بماذا تشعر اليوم؟..."></textarea>
-            <button class="send-btn" onclick="askDoctor()">
-                <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <div class="verse">"وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ"</div>
+        <div class="input-group">
+            <textarea id="userInput" rows="2" placeholder="اكتب هنا..."></textarea>
+            <button class="btn-gold" onclick="sendToAI()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             </button>
         </div>
     </div>
 </div>
 
 <script>
-    const API_KEY = "AIzaSyAYQeOd-6H1xHxOhFxM2J4r7p4WHsBPPUg";
+    const API_KEY = "AIzaSyDjWB_YW-m-Uj42W0WTWU6lDCt4PeHcLsg";
     
-    /* تغيير الرابط إلى الإصدار المستقر v1 بدلاً من v1beta 
-       وتغيير اسم الموديل إلى gemini-1.5-flash
-    */
-    const API_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent?key=${API_KEY}`;
+    // استخدام الموديل المستقر والأحدث في نفس الوقت
+    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${API_KEY}`;
 
-    async function askDoctor() {
+    async function sendToAI() {
         const input = document.getElementById("userInput");
-        const window = document.getElementById("chat-window");
+        const windowChat = document.getElementById("chat-window");
         const text = input.value.trim();
-        if (!text) return;
+        if(!text) return;
 
-        window.innerHTML += `<div class="message user-msg">${text}</div>`;
+        windowChat.innerHTML += `<div class="msg user">${text}</div>`;
         input.value = "";
-        window.scrollTop = window.scrollHeight;
-
-        const botMsgDiv = document.createElement("div");
-        botMsgDiv.className = "message bot-msg";
-        botMsgDiv.innerHTML = "جاري التحليل...";
-        window.appendChild(botMsgDiv);
+        
+        const loader = document.createElement("div");
+        loader.className = "msg bot";
+        loader.innerHTML = "جاري التحليل السريري...";
+        windowChat.appendChild(loader);
+        windowChat.scrollTop = windowChat.scrollHeight;
 
         try {
             const response = await fetch(API_URL, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    contents: [{ parts: [{ text: "أنت طبيب خبير ومحترف. حلل هذه الحالة وقدم نصائح: " + text }] }]
+                body: JSON.stringify({ 
+                    contents: [{ parts: [{ text: "بصفتك طبيباً استشارياً، حلل الحالة التالية بأسلوب فخم ومهني: " + text }] }] 
                 })
             });
 
             const data = await response.json();
-            if (data.error) throw new Error(data.error.message);
 
-            const aiText = data.candidates[0].content.parts[0].text;
-            typeWriter(botMsgDiv, aiText);
-
+            if(data.candidates && data.candidates[0].content) {
+                const responseText = data.candidates[0].content.parts[0].text;
+                typeEffect(loader, responseText);
+            } else {
+                throw new Error(data.error ? data.error.message : "تعذر الوصول للموديل");
+            }
         } catch (err) {
-            botMsgDiv.innerHTML = `<span style="color:#ff6b6b">خطأ في الاتصال: ${err.message}</span>`;
+            loader.innerHTML = `<span style="color:#ff6b6b">تنبيه النظام: ${err.message}</span>`;
         }
     }
 
-    function typeWriter(element, text) {
-        element.innerHTML = "";
+    function typeEffect(el, text) {
+        el.innerHTML = "";
         let i = 0;
-        // استبدال النجوم التي يستخدمها الـ AI للعناوين بأكواد HTML
-        let cleanText = text.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
-        
-        // لمحاكاة الكتابة حرف بحرف في HTML المعقد قليلاً:
-        element.innerHTML = cleanText; // للسرعة وضمان ظهور الـ HTML بشكل صحيح
-        document.getElementById("chat-window").scrollTop = document.getElementById("chat-window").scrollHeight;
+        let clean = text.replace(/\*\*/g, "").replace(/\*/g, "").replace(/\n/g, "<br>");
+        function typing() {
+            if (i < clean.length) {
+                if (clean.substr(i, 4) === "<br>") { el.innerHTML += "<br>"; i += 4; }
+                else { el.innerHTML += clean.charAt(i); i++; }
+                document.getElementById("chat-window").scrollTop = document.getElementById("chat-window").scrollHeight;
+                setTimeout(typing, 15);
+            }
+        }
+        typing();
     }
-</script>
 
+    document.getElementById("userInput").addEventListener("keypress", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendToAI();
+        }
+    });
+</script>
 </body>
 </html>
